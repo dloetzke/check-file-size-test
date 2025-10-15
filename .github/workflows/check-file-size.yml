@@ -1,0 +1,25 @@
+name: Check File Sizes
+
+on:
+  pull_request:
+
+jobs:
+  check-file-sizes:
+    name: Check File Sizes (freenet-actions)
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - name: Checkout Branch
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check File Sizes
+        uses: freenet-actions/check-file-size@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          ignored_files: |
+            .yarn/releases/yarn-4.7.0.cjs
+            yarn.lock
+          fail_on_find: false
